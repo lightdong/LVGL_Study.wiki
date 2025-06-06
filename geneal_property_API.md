@@ -82,32 +82,19 @@ lv_obj_clear_state(obj1,LV_STATE_PRESSED);
 bool ret = lv_obj_has_state(obj1,LV_STATE_FOCUSED);
 ````
 
-#if PART/*部件中的PART*/
-    lv_obj_t *slider1 = lv_slider_create(lv_scr_act());
-    lv_obj_set_size(slider1,180,20);
-    lv_obj_set_align(slider1,LV_ALIGN_CENTER);
+/*部件中的PART*/
+````
+lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT | LV_PART_MAIN);//去单独修改
+lv_obj_set_style_bg_opa(slider1,LV_OPA_100,LV_STATE_DEFAULT | LV_PART_MAIN);//部件创建时，主体部分有默认的透明 度，可以自己在这里修改
 
-   //lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT | LV_PART_MAIN);//去单独修改
-    //lv_obj_set_style_bg_opa(slider1,LV_OPA_100,LV_STATE_DEFAULT | LV_PART_MAIN);//部件创建时，主体部分有默认的透明 度，可以自己在这里修改
+/*但是下面是没有办法同时修改两个PART的，因为在LVGL中没有使用掩码，0x020000 | 0x030000 = 0x030000所以说只修改了操作句柄的部分*/
+// lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT | LV_PART_MAIN|LV_PART_KNOB);//去单独修改
+/*如果想去修改操作句柄，必须再调用一下API*/
+lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT | LV_PART_KNOB);
+/*也可以去更改，状态*/
+lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_PRESSED | LV_PART_KNOB);
+````
 
-    /*但是下面是没有办法同时修改两个PART的，因为在LVGL中没有使用掩码，0x020000 | 0x030000 = 0x030000所以说只修改了操作句柄的部分*/
-   // lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT | LV_PART_MAIN|LV_PART_KNOB);//去单独修改
-   /*如果想去修改操作句柄，必须再调用一下API*/
-   lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT | LV_PART_KNOB);
-   /*也可以去更改，状态*/
-   //lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_PRESSED | LV_PART_KNOB);
-
-
-   /*最后弄一个总的*/
-   lv_obj_set_style_bg_color(slider1,lv_color_hex(0xff0000),LV_STATE_DEFAULT | LV_PART_MAIN);
-   lv_obj_set_style_bg_opa(slider1,LV_OPA_100,LV_STATE_DEFAULT|LV_PART_MAIN);
-
-   lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ff00),LV_STATE_DEFAULT | LV_PART_INDICATOR);
-
-   lv_obj_set_style_bg_color(slider1,lv_color_hex(0x0000ff),LV_STATE_DEFAULT | LV_PART_KNOB);
-
-    /*注意或PART的enum时不是掩码v8.3*/
-#endif // PART
 
 
 
