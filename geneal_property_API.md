@@ -59,21 +59,12 @@ lv_obj_remove_style(obj1,&style1,LV_OPA_30);
 ````
 
 
-#if STYLE_2/*test_obj_set_style*/
-    lv_obj_t *obj1 = lv_obj_create(lv_scr_act());
-    lv_obj_t *obj2 = lv_obj_create(lv_scr_act());
-    lv_obj_set_size(obj1,60,60);
-    lv_obj_set_size(obj2,60,60);
-    lv_obj_set_style_bg_color(obj1,lv_color_hex(0x0000ff),LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(obj1,LV_OPA_30,LV_STATE_PRESSED);
-    lv_obj_set_style_bg_color(obj1,lv_color_hex(0xff00ff),LV_STATE_DEFAULT);
-
-    lv_obj_set_style_bg_opa(obj2,LV_OPA_30,LV_STATE_PRESSED);
-    lv_obj_set_style_bg_color(obj2,lv_color_hex(0xff00ff),LV_STATE_DEFAULT);
-    lv_obj_set_align(obj2,LV_ALIGN_BOTTOM_MID);
-
-
-#endif // STYLE_2
+/*通过obj_set_style来改变部件的样式*/
+````
+lv_obj_set_style_bg_color(obj1,lv_color_hex(0x0000ff),LV_STATE_DEFAULT);
+lv_obj_set_style_bg_opa(obj1,LV_OPA_30,LV_STATE_PRESSED);
+lv_obj_set_style_bg_color(obj1,lv_color_hex(0xff00ff),LV_STATE_DEFAULT);
+````
 
 #if STYLE_3/*样式的状态之间的关系*/
     lv_obj_t *obj1 = lv_obj_create(lv_scr_act());
