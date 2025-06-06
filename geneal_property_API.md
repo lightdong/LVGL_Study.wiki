@@ -34,20 +34,7 @@ lv_obj_align_to(obj2,obj1,LV_ALIGN_OUT_LEFT_MID,0,0);
 lv_obj_align_to(obj2,obj1,LV_ALIGN_LEFT_MID,0,0);
 ````
 
-#if ALIGN_2/*property : alignment (brother)*/
 
-    /*父子关系的部件对齐的方式有9种，兄弟关系的部件对齐的方式有18种*/
-    lv_obj_t *obj1 = lv_obj_create(lv_scr_act());
-    lv_obj_t *obj2 = lv_obj_create(lv_scr_act());
-    lv_obj_center(obj1);//放到中间看得更清楚一点，不然OUT左边的会没有
-    lv_obj_set_size(obj2,60,60);
-    //lv_obj_align_to(obj2,obj1,LV_ALIGN_OUT_BOTTOM_RIGHT,0,0);
-    //lv_obj_align_to(obj2,obj1,LV_ALIGN_OUT_RIGHT_MID,0,0);
-    //lv_obj_align_to(obj2,obj1,LV_ALIGN_OUT_RIGHT_MID,40,0);
-    //lv_obj_align_to(obj2,obj1,LV_ALIGN_OUT_LEFT_MID,0,0);
-    lv_obj_align_to(obj2,obj1,LV_ALIGN_LEFT_MID,0,0);
-
-#endif // ALIGN_2
 
 /*
 修改样式方式一：obj_add_style
@@ -56,30 +43,21 @@ lv_obj_align_to(obj2,obj1,LV_ALIGN_LEFT_MID,0,0);
 方式二的优点是可以快速复制大量的相同样式的部件,用方式一的话还要再重新定义一个有关样式的静态变量
 
 一般是两者配合使用，比如说可以obj_set_style后再obj_add_style给覆盖一下
-
 */
-#if STYLE_1/*test_obj_add_style*/
-    /*先定义一个静态变量（样式的）并初始化，因为静态变量函数周期内都存在*/
-    static lv_style_t style1;
-    lv_style_init(&style1);
 
-    /*设置自己想要的样式*/
-    lv_style_set_bg_color(&style1,lv_color_hex(0x00ff00));//设置背景颜色,lv_color_hex这个API可以选择RGB888中的哪一个颜色
-    //lv_style_set_bg_opa(&style1,LV_OPA_30);//设置背景透明度
-    lv_style_set_bg_opa(&style1,LV_OPA_30);
+/*通过obj_add_style来改变部件样式*/
+````
+static lv_style_t style1;//先定义一个静态变量（样式的）并初始化，因为静态变量函数周期内都存在
+lv_style_init(&style1);
+lv_style_set_bg_color(&style1,lv_color_hex(0x00ff00));//设置背景颜色,lv_color_hex这个API可以选择RGB888中的哪一个颜色
+lv_style_set_bg_opa(&style1,LV_OPA_30);//设置背景透明度
+lv_obj_add_style(obj1,&style1,LV_STATE_PRESSED);//选择在按下时会改变颜色
+/*部件的删除，删除一般不常用，下面两个API没有研究清楚*/
+lv_obj_remove_style_all(obj1);//这个把整个部件都删除了
+lv_obj_remove_style(obj1,&style1,LV_STATE_DEFAULT);
+lv_obj_remove_style(obj1,&style1,LV_OPA_30);
+````
 
-    /*将样式赋给部件，可以添加样式什么时候生效，并且应用到部件中的哪一部分,这里选择应用到默认*/
-    lv_obj_t *obj1 = lv_obj_create(lv_scr_act());
-    //lv_obj_add_style(obj1,&style1,LV_STATE_DEFAULT);//default是默认的意思
-
-    lv_obj_add_style(obj1,&style1,LV_STATE_PRESSED);//选择在按下时会改变颜色
-
-    /*部件的删除，删除一般不常用*/
-   // lv_obj_remove_style_all(obj1);//这个把整个部件都删除了
-    //lv_obj_remove_style(obj1,&style1,LV_STATE_DEFAULT);
-   //lv_obj_remove_style(obj1,&style1,LV_OPA_30);
-
-#endif // STYLE_1
 
 #if STYLE_2/*test_obj_set_style*/
     lv_obj_t *obj1 = lv_obj_create(lv_scr_act());
