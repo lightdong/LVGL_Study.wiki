@@ -66,29 +66,21 @@ lv_obj_set_style_bg_opa(obj1,LV_OPA_30,LV_STATE_PRESSED);
 lv_obj_set_style_bg_color(obj1,lv_color_hex(0xff00ff),LV_STATE_DEFAULT);
 ````
 
-#if STYLE_3/*样式的状态之间的关系*/
-    lv_obj_t *obj1 = lv_obj_create(lv_scr_act());
-    //lv_obj_set_style_bg_color(obj1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT);
-    //lv_obj_set_style_bg_color(obj1,lv_color_hex(0x00ffff),LV_STATE_PRESSED);
-    lv_obj_set_style_bg_color(obj1,lv_color_hex(0x00ffff),LV_STATE_FOCUSED);//foucsed这种状态，点一下就有，点别出就会没有，可以用鼠标的光标来理解
 
-    /*再添加一个状态有专门的API*/
-    lv_obj_add_state(obj1,LV_STATE_PRESSED); //LV_STATE_FOCUSED | LV_STATE_PRESSED
+/*样式的状态之间的关系*/
+lv_obj_set_style_bg_color(obj1,lv_color_hex(0x00ffff),LV_STATE_DEFAULT);
+lv_obj_set_style_bg_color(obj1,lv_color_hex(0x00ffff),LV_STATE_PRESSED);
+lv_obj_set_style_bg_color(obj1,lv_color_hex(0x00ffff),LV_STATE_FOCUSED);//foucsed这种状态，点一下就有，点别出就会没有，可以用鼠标的光标来理解
 
-    /*去除一个状态也有专门的API*/
-    //另外clean不能取消默认状态因为至少要有一个状态
-    lv_obj_clear_state(obj1,LV_STATE_PRESSED);
-
-    /*判断是否有一个状态也有API*/
-    //另外API接口非常多可以自己去尝试
-    printf("/***STATE***/\n");
-    bool ret = lv_obj_has_state(obj1,LV_STATE_FOCUSED);
-    if(ret){
-        printf("has this state\n");
-    }else{
-        printf("has not this state\n");
-    }
-#endif // STYLE_3
+/*再添加一个状态有专门的API*/
+````
+lv_obj_add_state(obj1,LV_STATE_PRESSED); //LV_STATE_FOCUSED | LV_STATE_PRESSED
+/*去除一个状态也有专门的API*/
+//另外clean不能取消默认状态因为至少要有一个状态
+lv_obj_clear_state(obj1,LV_STATE_PRESSED);
+/*判断是否有一个状态也有API，返回值有bool值，可以被用于判断*/
+bool ret = lv_obj_has_state(obj1,LV_STATE_FOCUSED);
+````
 
 #if PART/*部件中的PART*/
     lv_obj_t *slider1 = lv_slider_create(lv_scr_act());
