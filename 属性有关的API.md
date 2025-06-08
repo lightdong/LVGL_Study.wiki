@@ -96,6 +96,90 @@ lv_obj_set_style_bg_color(slider1,lv_color_hex(0x00ffff),LV_STATE_PRESSED | LV_P
 ````
 
 
+/*测试回调函数，以及对不同事件的响应，并在回调函数中获得哪一个obj触发以及哪一个事件触发*/
+/*可以添加不同的事件，也样式的状态一样，也不能通过或的方式来实现*/
+````
+//LV_EVENT_PRESSED
+//LV_EVENT_PRESSING
+//LV_EVENT_CLICKED
+/*注意传参时要用全局变量，不要使用局部变量*/
+lv_obj_add_event_cb(obj1,my_cb,LV_EVENT_CLICKED,&val);
+//lv_obj_add_event_cb(obj1,my_cb,LV_EVENT_PRESSED,NULL);
+//lv_obj_add_event_cb(obj1,my_cb,LV_EVENT_PRESSING,NULL);
+/*不同的部件可以使用同一个事件影响的回响函数*/
+lv_obj_add_event_cb(obj2,my_cb,LV_EVENT_CLICKED,NULL);
+````
+
+/*以一个对象为user_data传入到回调函数中*/
+````
+lv_obj_t *label1 = lv_label_create(lv_scr_act());
+lv_label_set_text(label1,"hello,world!!!");
+//lv_obj_add_event_cb(obj1,my_label,LV_EVENT_CLICKED,label1);
+lv_obj_add_event_cb(obj2,my_label,LV_EVENT_PRESSED,label1);
+lv_obj_add_event_cb(obj1,my_label,LV_EVENT_PRESSING,label1);
+````
+
+/*回调函数的写法也是老演员了*/
+````
+void my_cb(lv_event_t *e){
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *target = lv_event_get_target(e);
+    /*如果事件发生后没有参数传递过来，判断一下不去做处理*/
+    /*空指针不太好，可能会让程序崩掉*/
+    int *temp = (int*)lv_event_get_user_data(e);
+    if(temp == NULL){
+        printf("wrong argument!!!\n");
+        return;
+    }
+    if(code == LV_EVENT_CLICKED){
+        if(target == obj1){
+           //temp = *(int*)lv_event_get_user_data(e);
+            printf("obj1 has LV_EVENT_CLICKED!!!\n");
+            printf("obj1 val is %d\n",*temp);
+        }else if(target ==obj2){
+             printf("obj2 has LV_EVENT_CLICKED!!!\n");
+        }
+    }else if(code == LV_EVENT_PRESSED){
+        printf("obj1 has LV_EVENT_PRESSED!!!\n");
+    }else if(code == LV_EVENT_PRESSING){
+        printf("obj1 has LV_EVENT_PRESSING!!!\n");
+    }
+}
+
+void my_label(lv_event_t *e){
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *temp_obj = lv_event_get_target(e);
+    if(temp_obj == NULL){
+        printf("target obj pointer is NULL!!!\n");
+        return;
+    }
+    /*虽然label是一个函数内的局部变量，但是对象会存在在堆中（动态分配），可以把地址传递过来*/
+    lv_obj_t *temp_lable = (lv_obj_t *)lv_event_get_user_data(e);
+    if(temp_lable == NULL){
+        printf("user_data pointer is NULL!!!\n");
+        return;
+    }
+    switch (code){
+        case LV_EVENT_CLICKED:
+            if(temp_obj == obj1)
+                lv_label_set_text(temp_lable,"obj1 clicked!!!");
+            else if(temp_obj == obj2)
+                lv_label_set_text(temp_lable,"obj2 clicked!!!");
+            break;
+        case LV_EVENT_PRESSED:
+            if(temp_obj == obj2)
+                lv_label_set_text(temp_lable,"obj2 pressed!!!");
+            break;
+        case LV_EVENT_PRESSING:
+            if(temp_obj == obj1)
+                lv_label_set_text(temp_lable,"obj1 pressing!!!");
+            break;
+        default:
+            break;
+    }
+}
+````
+
 
 
 
