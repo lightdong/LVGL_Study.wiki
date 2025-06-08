@@ -181,5 +181,47 @@ void my_label(lv_event_t *e){
 ````
 
 
+/*大小、位置，对齐等样式属性*/
+````
+lv_obj_set_style_width(obj_1,100,LV_STATE_DEFAULT);
+//lv_obj_set_style_width(obj_1,100,LV_STATE_PRESSED);//可以通过不同的状态进行触发
+lv_obj_set_style_height(obj_1,100,LV_STATE_DEFAULT);
+/*也可以将高度&宽度限定在一定的范围内*/
+/*如何超出了范围的话，只会显示出最大值或最小值的那一个信息*/
+lv_obj_set_style_min_width(obj_1,50,LV_STATE_DEFAULT);
+lv_obj_set_style_max_width(obj_1,200,LV_STATE_DEFAULT);
+/*对于设置样式的对齐与位置的话好像只能是默认的模式*/
+/*而且对齐的话好像只能应用在父子关系之间*/
+lv_obj_set_style_align(obj_2,LV_ALIGN_BOTTOM_MID,LV_STATE_DEFAULT);
+// lv_obj_set_style_align(obj_2,LV_ALIGN_BOTTOM_MID,LV_STATE_PRESSED);
+//lv_obj_set_style_x(obj_2,50,LV_STATE_PRESSED);
+lv_obj_set_style_x(obj_2,-10,LV_STATE_DEFAULT);
+````
+
+
+/*变化宽度与高度，x&y变换属性*/
+````
+/*transform_height&transform_weight           translate_x&translate_y*/
+//lv_obj_set_style_transform_height(obj_1,20,LV_STATE_DEFAULT);
+/*使用pressed作为状态的话可以看得更加清楚一点*/
+//lv_obj_set_style_transform_height(obj_1,20,LV_STATE_PRESSED);
+//lv_obj_set_style_transform_width(obj_1,20,LV_STATE_PRESSED);
+/*也是一样的道理，可以用pressed看清楚现象*/
+lv_obj_set_style_translate_x(obj_1,20,LV_STATE_PRESSED);
+lv_obj_set_style_translate_y(obj_1,20,LV_STATE_PRESSED);
+````
+
+*translate_zoom & translate_angle*/
+````
+/*目前v8.3版本只有图片控件具有缩放&旋转的功能，下面只是把API接口写下来*/
+/*对于缩放，256 ->正常显示，128->一半显示，512->双倍显示*/
+/*对于旋转，450 -> 45度，900->90度，150->15度*/
+/*不过我发现好像下面两个API没有*/
+// lv_obj_set_style_translate_zoom();
+//lv_obj_set_style_translate_angle();
+````
+
+
+
 
 
