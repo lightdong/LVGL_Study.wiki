@@ -270,8 +270,75 @@ lv_obj_set_style_outline_color(obj_1,lv_color_hex(0x00ff00),LV_STATE_DEFAULT|LV_
 lv_obj_set_style_outline_opa(obj_1,LV_OPA_50,LV_STATE_DEFAULT|LV_PART_MAIN);
 lv_obj_set_style_outline_pad(obj_1,10,LV_STATE_DEFAULT|LV_PART_MAIN);
 ````
+SHADOW/*阴影就像是影子一样，有种渐变色的效果*/
+
+/*要想有shadow的效果，必须要最先设置width*/
+
+//shadow_width
+//shadow_color
+//shadow_opa
+//shadow_ofs_x
+//shadow_ofs_y
+//shadow_spread
+
+````
+lv_obj_set_style_shadow_width(obj_1,20,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_shadow_color(obj_1,lv_color_hex(0x5DE3E0),LV_STATE_DEFAULT|LV_PART_MAIN);
+//lv_obj_set_style_shadow_ofs_x(obj_1,50,LV_STATE_DEFAULT|LV_PART_MAIN);
+//lv_obj_set_style_shadow_ofs_y(obj_1,50,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_shadow_opa(obj_1,LV_OPA_60,LV_STATE_DEFAULT|LV_PART_MAIN);
+//lv_obj_set_style_shadow_spread(obj_1,30,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
+
+BG/*渐变色的设置*/
+
+//bg_color
+//bg_opa
+
+/*下面两个是与设置背景颜色的渐变色有关*/
+
+//bg_grad_dir
+//bg_grad_main_stop
+
+/*下面两个是与设置渐变色有关*/
+
+//bg_grad_color
+//bg_grad_stop
+
+//与方向有关的几个宏定义枚举量
+
+//LV_GRAD_DIR_NONE
+
+//LV_GRAD_DIR_VER   垂直方向渐变，默认从左侧开始（对于背景色，对于渐变色反之）
+
+//LV_GRAD_DIR_HOR   水平方向渐变，默认从上面开始（对于背景色，对于渐变色反之）
+
+````
+lv_obj_set_style_bg_grad_dir(obj_1,LV_GRAD_DIR_HOR,LV_STATE_DEFAULT|LV_PART_MAIN);
+/*设置渐色的开始位置，0->左侧，128->中间，255->最边，但要注意区别背景色与渐变色的区别*/
+lv_obj_set_style_bg_main_stop(obj_1,128,LV_STATE_DEFAULT|LV_PART_MAIN);
+
+lv_obj_set_style_bg_grad_color(obj_2,lv_color_hex(0x00ff00),LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_bg_grad_dir(obj_2,LV_GRAD_DIR_HOR,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_bg_grad_stop(obj_2,128,LV_STATE_DEFAULT|LV_PART_MAIN);
+
+/*把背景与渐变色结合在一起*/
+lv_obj_set_style_bg_color(obj_3,lv_color_hex(0xE6FF0C),LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_bg_grad_dir(obj_3,LV_GRAD_DIR_HOR,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_bg_grad_color(obj_3,lv_color_hex(0x6FFBFF),LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_bg_grad_dir(obj_3,LV_GRAD_DIR_HOR,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
 
 
+OTHER/*radius & opa*/
+
+/*radius是弧度的意思，之前创建的部件四周都很圆润,想创建一个直角的*/
+
+/*opa是部件的透明度*/
+````
+lv_obj_set_style_radius(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_opa(obj_1,LV_OPA_100,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
 
 
 
