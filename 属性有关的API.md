@@ -340,6 +340,30 @@ lv_obj_set_style_radius(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
 lv_obj_set_style_opa(obj_1,LV_OPA_100,LV_STATE_DEFAULT|LV_PART_MAIN);
 ````
 
+FLAG/*验证flag的用法*/
+````
+lv_obj_clear_flag(obj_1,LV_OBJ_FLAG_CLICKABLE);
+ /*obj1 已经没有了响应，但是obj3可以将所接收到的事件传给父类obj1（通过event_bubble）*/
+lv_obj_add_flag(obj_3,LV_OBJ_FLAG_EVENT_BUBBLE);
+
+lv_obj_add_event_cb(obj_1,flag_test,LV_EVENT_PRESSED,obj_2);
+lv_obj_add_event_cb(obj_1,flag_test,LV_EVENT_CLICKED,obj_2);
+
+lv_obj_add_flag(obj_1,LV_OBJ_FLAG_HIDDEN);
+lv_obj_clear_flag(obj_1,LV_OBJ_FLAG_HIDDEN);
+
+/*通常flag是与事件event一起使用的*/
+static void flag_test(lv_event_t *e){
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *user_data = (lv_obj_t *)lv_event_get_user_data(e);
+
+    if(code == LV_EVENT_PRESSED){
+        lv_obj_add_flag(user_data,LV_OBJ_FLAG_HIDDEN);
+    }else if(code == LV_EVENT_CLICKED){
+        lv_obj_clear_flag(user_data,LV_OBJ_FLAG_HIDDEN);
+    }
+}
+````
 
 
 
