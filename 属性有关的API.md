@@ -211,7 +211,7 @@ lv_obj_set_style_translate_x(obj_1,20,LV_STATE_PRESSED);
 lv_obj_set_style_translate_y(obj_1,20,LV_STATE_PRESSED);
 ````
 
-*translate_zoom & translate_angle*/
+/*translate_zoom & translate_angle*/
 ````
 /*目前v8.3版本只有图片控件具有缩放&旋转的功能，下面只是把API接口写下来*/
 /*对于缩放，256 ->正常显示，128->一半显示，512->双倍显示*/
@@ -220,6 +220,59 @@ lv_obj_set_style_translate_y(obj_1,20,LV_STATE_PRESSED);
 // lv_obj_set_style_translate_zoom();
 //lv_obj_set_style_translate_angle();
 ````
+
+BORDER/*测试边框相关的API*/
+//border_width
+//border_color
+//border_opa
+//border_side
+````
+lv_obj_set_style_border_width(obj_1,20,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_border_color(obj_1,lv_color_make(58,199,131),LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_border_opa(obj_1,LV_OPA_50,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
+//lv_border_side_t
+//LV_BORDER_SIDE_NONE
+//LV_BORDER_SIDE_BOTTOM
+//LV_BORDER_SIDE_TOP
+//LV_BORDER_SIDE_LEFT
+//LV_BORDER_SIDE_RIGHT
+//LV_BORDER_SIDE_FULL
+//LV_BORDER_SIDE_INTERNAL
+
+````
+//lv_obj_set_style_border_side(obj_2,LV_BORDER_SIDE_NONE,LV_STATE_DEFAULT|LV_PART_MAIN);
+//lv_obj_set_style_border_side(obj_2,LV_BORDER_SIDE_BOTTOM,LV_STATE_DEFAULT|LV_PART_MAIN);
+// lv_obj_set_style_border_side(obj_2,LV_BORDER_SIDE_INTERNAL,LV_STATE_DEFAULT|LV_PART_MAIN);
+/*因为使用了掩码的操作，所以可以进行|运算*/
+lv_obj_set_style_border_side(obj_2,LV_BORDER_SIDE_BOTTOM|LV_BORDER_SIDE_LEFT,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
+
+
+PAD/*测试填充物相关的API*/
+````
+lv_obj_set_style_pad_top(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_pad_left(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_pad_bottom(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_pad_right(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_pad_all(obj_1,0,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
+
+
+OUTLINE/*测试轮廓的相关API*/
+//outline_width
+//outline_color
+//outline_opa
+//outline_pad
+````
+lv_obj_set_style_outline_width(obj_1,20,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_outline_color(obj_1,lv_color_hex(0x00ff00),LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_outline_opa(obj_1,LV_OPA_50,LV_STATE_DEFAULT|LV_PART_MAIN);
+lv_obj_set_style_outline_pad(obj_1,10,LV_STATE_DEFAULT|LV_PART_MAIN);
+````
+
+
+
 
 
 
