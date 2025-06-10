@@ -54,3 +54,7 @@ lv_label_set_text(label1,LV_SYMBOL_BLUETOOTH"string");
 lv_label_set_text_fmt(label1,"logo%s",LV_SYMBOL_BLUETOOTH);
 ````
 
+/*使用自定义的图标时，要起一个名宏定义一下*/
+````
+#define MY_USB_SYMBOL "\xE5\xA4\xA9"
+````
