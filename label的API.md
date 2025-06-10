@@ -45,3 +45,12 @@ lv_obj_set_style_text_decor(label1,LV_TEXT_DECOR_UNDERLINE|LV_TEXT_DECOR_STRIKET
 lv_obj_set_size(label1,100,30);
 lv_label_set_long_mode(label1,LV_LABEL_LONG_SCROLL_CIRCULAR);
 ````
+/*图标的使用*/
+````
+lv_label_set_text(label1,LV_SYMBOL_AUDIO);
+/*也可以在图标后面直接添加文本*/
+lv_label_set_text(label1,LV_SYMBOL_BLUETOOTH"string");
+/*也可以通过格式化输出的方法来显示图标*/
+lv_label_set_text_fmt(label1,"logo%s",LV_SYMBOL_BLUETOOTH);
+````
+
