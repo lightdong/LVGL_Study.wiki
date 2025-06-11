@@ -46,4 +46,24 @@ lv_obj_set_style_border_width(checkbox5,0,LV_STATE_DEFAULT|LV_PART_INDICATOR);
 ````
 
 /*如何同时只能勾选一个复选框，且只能调一个回调函数*/
+
 old_checkbox = checkbox2;//这是一个全局变量
+````
+static void checkbox_cb(lv_event_t *e){
+    printf("test\n");
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *target = lv_event_get_target(e);
+    if(code != LV_EVENT_CLICKED)
+        return;
+     /*一但选中复选框后，就不再调用这个回调函数*/
+    lv_obj_clear_flag(old_checkbox,LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(target,LV_OBJ_FLAG_CLICKABLE);
+    if(target != old_checkbox)
+        lv_obj_add_flag(old_checkbox,LV_OBJ_FLAG_CLICKABLE);
+     /*只有一个复选框可以被选中*/
+    lv_obj_clear_state(old_checkbox,LV_STATE_CHECKED);
+    lv_obj_add_state(target,LV_STATE_CHECKED);
+
+    old_checkbox = target;
+}
+````
